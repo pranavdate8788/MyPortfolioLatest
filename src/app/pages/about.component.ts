@@ -65,10 +65,10 @@ interface Statistic {
               </div>
             </div>
             <div>
-              <h1 class="hero-title text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-                About <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Pranav</span>
+              <h1 class="hero-title text-4xl md:text-5xl font-bold text-white dark:text-white mb-4">
+                About <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Pranav Date</span>
               </h1>
-              <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p class="text-xl text-white dark:text-gray-300 leading-relaxed">
                 {{personalInfo().description}}
               </p>
             </div>
@@ -384,39 +384,30 @@ export class AboutComponent implements OnInit {
     return [
       {
         id: 1,
-        degree: "Master of Computer Application (MCA)",
-        institution: "R.C Patel Institute Of Management Research And Development, Shirpur",
-        university: "North Maharashtra University, Jalgoan",
-        duration: "2017 - 2020",
-        percentage: "68.08%",
-        specialization: "Computer Science"
+        degree: "Bachelor of Technology in Computer Engineering",
+        institution: "Government College of Engineering, Yavatmal (DBATUniversity)",
+        university: "DBAT University",
+        duration: "2019 - 2024",
+        percentage: "CGPA: 8.53",
+        specialization: "Computer Engineering"
       },
       {
         id: 2,
-        degree: "Bachelor of Computer Applications (BCA)",
-        institution: "Systel Institute Of Management And Research, Dhule",
-        university: "Tilak Maharashtra Vidyapeeth, Pune",
-        duration: "2012 - 2015",
-        percentage: "64.79%",
-        specialization: "Computer Science"
+        degree: "HSC (Science)",
+        institution: "Vidyadham Junior College of Science",
+        university: "",
+        duration: "2018 - 2019",
+        percentage: "70.15%",
+        specialization: "Science"
       },
       {
         id: 3,
-        degree: "Diploma in Computer Hardware Maintenance (CHM'O')",
-        institution: "National Institute of Electronics and Information Technology (NIELIT)",
-        university: "Aurangabad",
-        duration: "2015 - 2016",
-        percentage: "64.50%",
-        specialization: "Computer Hardware"
-      },
-      {
-        id: 4,
-        degree: "Higher Secondary Certificate (HSC)",
-        institution: "Sane Guruji Mahavidyalay Pashte",
-        university: "Nashik Board",
-        duration: "2011 - 2012",
-        percentage: "59.17%",
-        specialization: "Arts Stream"
+        degree: "SSC (Science)",
+        institution: "Lokkseva English Medium School",
+        university: "",
+        duration: "2016 - 2017",
+        percentage: "85.40%",
+        specialization: "Science"
       }
     ];
   }

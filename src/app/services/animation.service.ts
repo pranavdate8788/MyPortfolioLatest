@@ -462,6 +462,24 @@ export class AnimationService {
     });
   }
 
+  // Floating hover animation for cards
+  floatingHoverAnimation(element: HTMLElement | string): void {
+    if (!this.isBrowser) return;
+    
+    const el = typeof element === 'string' ? document.querySelector(element) : element;
+    if (!el) return;
+    
+    const timeline = gsap.timeline({ paused: true });
+    timeline.to(el, {
+      y: -10,
+      duration: 0.4,
+      ease: "power2.out"
+    });
+    
+    el.addEventListener('mouseenter', () => timeline.play());
+    el.addEventListener('mouseleave', () => timeline.reverse());
+  }
+
   // Kill all animations
   killAll(): void {
     if (this.isBrowser) {

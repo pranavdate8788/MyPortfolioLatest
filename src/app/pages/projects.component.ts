@@ -33,17 +33,17 @@ interface Project {
 <section class="projects-hero py-20 bg-gradient-to-br from-white via-purple-50 to-indigo-50 dark:from-secondary-900 dark:via-secondary-800 dark:to-secondary-900">
   <div class="container mx-auto px-6">
     <div class="max-w-4xl mx-auto text-center">
-      <h1 class="hero-title text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-        Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-600">Projects</span>
+      <h1 class="hero-title text-5xl md:text-6xl font-bold text-white dark:text-white mb-6">
+        Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-700">Projects</span>
       </h1>
-      <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+      <p class="text-xl text-white dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
         A showcase of my professional work spanning enterprise applications, ERP systems, and innovative web platforms built with modern technologies.
       </p>
       <div class="mt-8 inline-flex items-center bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 px-6 py-3 rounded-full font-semibold">
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
         </svg>
-        {{getProjectsCount()}}+ Projects Delivered
+        2 + Projects Delivered
       </div>
     </div>
   </div>
@@ -253,20 +253,75 @@ export class ProjectsComponent implements OnInit {
   }
 
   private initializeAnimations(): void {
-    // Hero section animations
-    this.animationService.fadeIn('.hero-title', { delay: 0.3 });
+    // Hero section animations with enhanced effects
+    this.animationService.textReveal('.hero-title', { stagger: 0.05, duration: 1 });
+    this.animationService.fadeIn('.hero-subtitle', { delay: 0.5 });
     
-    // Filter animations
-    this.animationService.staggerIn('button', { delay: 0.5, stagger: 0.1 });
+    // Add floating animation to the stats counter
+    this.animationService.floatingAnimation('.projects-count', { y: 15, duration: 2 });
     
-    // Project cards animations
-    this.animationService.scrollTriggerAnimation('.project-card', {
-      trigger: '.projects-grid-section',
-      stagger: 0.2
+    // Filter buttons with magnetic effect
+    document.querySelectorAll('.filter-section button').forEach(button => {
+      if (button instanceof HTMLElement) {
+        this.animationService.magneticEffect(button, 0.2);
+      }
     });
     
-    // CTA section animation
-    this.animationService.scrollTriggerAnimation('.cta-section');
+    // Project cards with enhanced animations
+    document.querySelectorAll('.project-card').forEach((card, index) => {
+      if (card instanceof HTMLElement) {
+        // Staggered entrance animation
+        this.animationService.scrollTriggerAnimation(card, {
+          trigger: '.projects-grid-section',
+          delay: index * 0.2,
+          start: "top 85%"
+        });
+        
+        // Parallax effect on project images
+        const image = card.querySelector('img');
+        if (image instanceof HTMLElement) {
+          this.animationService.parallaxScroll(image, 0.2);
+        }
+        
+        // Counter animations for project stats
+        card.querySelectorAll('.stat-number').forEach(stat => {
+          if (stat instanceof HTMLElement) {
+            const value = parseInt(stat.textContent || '0', 10);
+            this.animationService.animateCounter(stat, value, {
+              duration: 2,
+              suffix: stat.textContent?.includes('+') ? '+' : ''
+            });
+          }
+        });
+      }
+    });
+    
+    // Add glitch effect on hover for project titles
+    document.querySelectorAll('.project-card h3').forEach(title => {
+      if (title instanceof HTMLElement) {
+        title.addEventListener('mouseenter', () => {
+          this.animationService.glitchEffect(title, { duration: 0.3, intensity: 3 });
+        });
+      }
+    });
+    
+    // Animate tech stack badges with class selectors
+    this.animationService.staggerIn('.project-card .technologies span', {
+      stagger: 0.05,
+      scrollTrigger: {
+        trigger: '.projects-grid-section',
+        start: "top 70%"
+      }
+    });
+    
+    // Enhanced CTA section animation
+    this.animationService.scrollTriggerAnimation('.cta-section', {
+      start: "top 80%",
+      onEnter: () => {
+        // Add gradient text animation
+        this.animationService.scrollTextAnimation('.cta-section h2');
+      }
+    });
   }
 
   getProjectsCount(): number {
@@ -276,10 +331,8 @@ export class ProjectsComponent implements OnInit {
   getProjectFilters() {
     return [
       { id: 'all', label: 'All Projects' },
-      { id: 'enterprise', label: 'Enterprise' },
-      { id: 'web-app', label: 'Web Applications' },
-      { id: 'ecommerce', label: 'E-commerce' },
-      { id: 'mobile', label: 'Mobile Apps' }
+      { id: 'enterprise', label: 'Enterprise Systems' },
+      { id: 'web-app', label: 'Web Applications' }
     ];
   }
 
@@ -302,177 +355,90 @@ export class ProjectsComponent implements OnInit {
     return [
       {
         id: 1,
-        title: "NavYojana ERP System",
-        client: "Indian Navy",
-        type: "Enterprise ERP",
+        title: "NAVYOJNA - Indian Navy Dockyard Management",
+        client: "EPPS Infotech Pvt. Ltd.",
+        type: "Enterprise System",
         category: "enterprise",
-        status: "Completed",
-        statusClass: "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-        description: "Comprehensive Enterprise Resource Planning system developed for the Indian Navy to manage personnel, operations, and administrative tasks. Built with modern web technologies to handle complex military workflows.",
-        image: "/assets/images/projects/navyojana.svg",
-        gradientBg: "from-blue-600 to-navy-800",
+        status: "In Production",
+        statusClass: "bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200",
+        description: "A comprehensive management system for Indian Navy Dockyard operations, focusing on efficient data exchange and real-time operations management through API integration.",
+        image: "/assets/images/projects/navyojna.jpg",
+        gradientBg: "from-blue-600 to-indigo-600",
         features: [
-          "Personnel Management System with hierarchical access control",
-          "Multi-module architecture covering HR, Finance, and Operations",
-          "Real-time dashboard with advanced analytics and reporting",
-          "Role-based authentication and authorization system",
-          "Document management and approval workflows",
-          "Integration with existing military systems and protocols"
+          "Real-time dockyard operations management",
+          "API-based data exchange system",
+          "Responsive design for multiple device support",
+          "Role-based access control",
+          "Advanced analytics and reporting",
+          "Secure document management"
         ],
-        technologies: ["Angular", "TypeScript", "Node.js", "MongoDB", "Express.js", "JWT", "Bootstrap", "Chart.js"],
+        technologies: ["Angular", "TypeScript", "Micro Frontend", "Bootstrap", "REST APIs", "NPM Scripts"],
         stats: [
-          { label: "Active Users", value: "1000+" },
-          { label: "Modules", value: "12" },
-          { label: "Data Records", value: "50K+" },
-          { label: "Uptime", value: "99.9%" }
+          { label: "Efficiency Improved", value: "40%" },
+          { label: "Response Time", value: "<2s" },
+          { label: "API Endpoints", value: "50+" },
+          { label: "Active Users", value: "100+" }
         ],
-        liveUrl: null,
-        githubUrl: null
+        liveUrl: "https://pranavdate8788.github.io/navyojna",
+        githubUrl: "https://github.com/pranavdate8788/navyojna"
       },
       {
         id: 2,
-        title: "Courtyardly Artist Platform",
-        client: "Courtyardly Inc.",
-        type: "Creative Platform",
+        title: "Missile Project",
+        client: "EPPS Infotech",
+        type: "Module Development",
         category: "web-app",
         status: "Completed",
         statusClass: "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-        description: "Digital platform connecting artists with art enthusiasts, featuring portfolio showcases, commission management, and integrated payment systems. Designed to empower creative professionals.",
-        image: "/assets/images/projects/courtyardly.svg",
-        gradientBg: "from-purple-600 to-pink-600",
+        description: "End-to-end module development utilizing pure PrimeNG components and Angular core concepts, featuring dynamic forms and comprehensive CRUD operations.",
+        image: "/assets/images/projects/missile.jpg",
+        gradientBg: "from-green-600 to-teal-600",
         features: [
-          "Artist portfolio management with media galleries",
-          "Commission request and project management system",
-          "Integrated payment processing with Stripe",
-          "Real-time messaging between artists and clients",
-          "Advanced search and filtering for artwork discovery",
-          "Social features including likes, comments, and follows"
+          "Dynamic form generation and validation",
+          "Real-time data updates",
+          "Complete CRUD operations",
+          "PrimeNG component integration",
+          "Responsive UI design",
+          "Advanced state management"
         ],
-        technologies: ["Angular", "TypeScript", "Node.js", "MongoDB", "Stripe API", "Socket.io", "Tailwind CSS", "AWS S3"],
+        technologies: ["PrimeNG", "Angular", "HTML", "TypeScript", "Forms", "CRUD"],
         stats: [
-          { label: "Artists", value: "500+" },
-          { label: "Artworks", value: "5K+" },
-          { label: "Commissions", value: "200+" },
-          { label: "Countries", value: "25+" }
+          { label: "Components", value: "30+" },
+          { label: "Forms", value: "15+" },
+          { label: "API Routes", value: "20+" },
+          { label: "Updates/sec", value: "100+" }
         ],
-        liveUrl: "https://courtyardly.com",
-        githubUrl: null
+        liveUrl: "https://pranavdate8788.github.io/missile",
+        githubUrl: "https://github.com/pranavdate8788/missile"
       },
       {
         id: 3,
-        title: "MeetWise Scheduling App",
-        client: "MeetWise Solutions",
-        type: "Productivity App",
+        title: "MyTutor Learning Platform",
+        client: "Personal Project",
+        type: "Educational Platform",
         category: "web-app",
         status: "Completed",
-        statusClass: "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-        description: "Smart meeting scheduling application with AI-powered time optimization, calendar integration, and automated reminder systems. Streamlines professional meeting coordination.",
-        image: "/assets/images/projects/meetwise.svg",
-        gradientBg: "from-green-600 to-teal-600",
+        statusClass: "bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200",
+        description: "A full-stack one-to-one learning platform built with the MERN stack, featuring real-time chat, secure authentication, and comprehensive course management.",
+        image: "/assets/images/projects/mytutor.jpg",
+        gradientBg: "from-purple-600 to-pink-600",
         features: [
-          "Smart scheduling with conflict detection",
-          "Calendar integration (Google, Outlook, Apple)",
-          "Automated email and SMS reminders",
-          "Video conferencing integration (Zoom, Teams)",
-          "Analytics dashboard for meeting insights",
-          "Mobile-responsive design for on-the-go access"
+          "Real-time chat functionality",
+          "Secure user authentication",
+          "Course management system",
+          "Interactive learning tools",
+          "Student progress tracking",
+          "Resource sharing capabilities"
         ],
-        technologies: ["Angular", "TypeScript", "Python", "Django", "PostgreSQL", "Redis", "Twilio", "Google Calendar API"],
+        technologies: ["MongoDB", "Express", "React", "NodeJS", "Socket.io", "JWT"],
         stats: [
-          { label: "Meetings Scheduled", value: "10K+" },
-          { label: "Active Users", value: "2K+" },
-          { label: "Time Saved", value: "500+ hrs" },
-          { label: "Success Rate", value: "98%" }
+          { label: "Active Users", value: "50+" },
+          { label: "Courses", value: "20+" },
+          { label: "Chat Messages", value: "1000+" },
+          { label: "Sessions", value: "200+" }
         ],
-        liveUrl: "https://meetwise.app",
-        githubUrl: null
-      },
-      {
-        id: 4,
-        title: "E-commerce Dashboard",
-        client: "Retail Solutions Ltd.",
-        type: "Admin Dashboard",
-        category: "ecommerce",
-        status: "Completed",
-        statusClass: "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-        description: "Comprehensive admin dashboard for e-commerce operations including inventory management, order processing, customer analytics, and sales reporting.",
-        image: "/assets/images/projects/ecommerce-dashboard.svg",
-        gradientBg: "from-orange-600 to-red-600",
-        features: [
-          "Real-time inventory tracking and management",
-          "Order processing and fulfillment workflows",
-          "Customer analytics and segmentation",
-          "Sales reporting with advanced charts",
-          "Product catalog management",
-          "Multi-store support and management"
-        ],
-        technologies: ["Vue.js", "JavaScript", "Laravel", "MySQL", "Redis", "Chart.js", "Bootstrap", "AWS"],
-        stats: [
-          { label: "Orders Processed", value: "25K+" },
-          { label: "Products Managed", value: "5K+" },
-          { label: "Revenue Tracked", value: "$1M+" },
-          { label: "Stores", value: "15+" }
-        ],
-        liveUrl: null,
-        githubUrl: null
-      },
-      {
-        id: 5,
-        title: "Healthcare Management System",
-        client: "Medicalwale",
-        type: "Healthcare Platform",
-        category: "web-app",
-        status: "Completed",
-        statusClass: "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200",
-        description: "Digital healthcare platform enabling patient-doctor interactions, appointment scheduling, medical records management, and telemedicine consultations.",
-        image: "/assets/images/projects/healthcare.svg",
-        gradientBg: "from-blue-600 to-cyan-600",
-        features: [
-          "Patient registration and profile management",
-          "Doctor dashboard with appointment scheduling",
-          "Electronic health records (EHR) system",
-          "Video consultation integration",
-          "Prescription management and e-prescriptions",
-          "Payment integration for consultation fees"
-        ],
-        technologies: ["Angular", "TypeScript", "Node.js", "MongoDB", "WebRTC", "Socket.io", "Stripe", "Bootstrap"],
-        stats: [
-          { label: "Patients", value: "3K+" },
-          { label: "Doctors", value: "150+" },
-          { label: "Consultations", value: "8K+" },
-          { label: "Prescriptions", value: "5K+" }
-        ],
-        liveUrl: null,
-        githubUrl: null
-      },
-      {
-        id: 6,
-        title: "Mobile Banking App",
-        client: "FinTech Innovations",
-        type: "Mobile Application",
-        category: "mobile",
-        status: "In Development",
-        statusClass: "bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200",
-        description: "Secure mobile banking application with modern UI/UX, featuring account management, fund transfers, bill payments, and investment tracking.",
-        image: "/assets/images/projects/mobile-banking.svg",
-        gradientBg: "from-indigo-600 to-purple-600",
-        features: [
-          "Secure biometric authentication",
-          "Real-time account balance and transaction history",
-          "Instant fund transfers and bill payments",
-          "Investment portfolio tracking",
-          "Expense categorization and budgeting tools",
-          "Push notifications for important updates"
-        ],
-        technologies: ["React Native", "TypeScript", "Node.js", "PostgreSQL", "Redux", "Firebase", "Plaid API"],
-        stats: [
-          { label: "Beta Users", value: "500+" },
-          { label: "Transactions", value: "2K+" },
-          { label: "Security Score", value: "A+" },
-          { label: "App Rating", value: "4.8" }
-        ],
-        liveUrl: null,
-        githubUrl: null
+        liveUrl: "https://pranavdate8788.github.io/mytutor",
+        githubUrl: "https://github.com/pranavdate8788/mytutor"
       }
     ];
   }

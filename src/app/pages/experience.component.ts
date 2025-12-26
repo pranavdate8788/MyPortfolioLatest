@@ -14,11 +14,11 @@ import { AnimationService } from '../services/animation.service';
 <section class="experience-hero py-20 bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-secondary-900 dark:via-secondary-800 dark:to-secondary-900">
   <div class="container mx-auto px-6">
     <div class="max-w-4xl mx-auto text-center">
-      <h1 class="hero-title text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+      <h1 class="hero-title text-5xl md:text-6xl font-bold text-white dark:text-white mb-6">
         Professional <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Experience</span>
       </h1>
-      <p class="text-xl text-gray-600 dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
-        4+ years of professional development experience across diverse industries, from healthcare to defense, building scalable web applications and ERP systems.
+      <p class="text-xl text-white dark:text-gray-300 leading-relaxed max-w-3xl mx-auto">
+        1.6+ years of professional development experience across diverse industries, from healthcare to defense, building scalable web applications and ERP systems.
       </p>
       <div class="mt-8 inline-flex items-center bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 px-6 py-3 rounded-full font-semibold">
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
